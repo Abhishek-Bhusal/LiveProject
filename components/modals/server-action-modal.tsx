@@ -44,7 +44,7 @@ export function ServerActionModal() {
           >
             Create a Server
           </Button>
-          <Button onClick={handleJoinServer} variant="outline" className="w-full">
+          <Button onClick={handleJoinServer} className="w-full bg-slate-800 text-white hover:bg-slate-900">
             Join a Server
           </Button>
         </div>

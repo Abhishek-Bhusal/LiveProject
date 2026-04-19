@@ -71,7 +71,10 @@ export default async function handler(
 
     const channelKey = `chat:${conversationId}:messages`;
 
+    // Broadcast message to all clients listening to this conversation
     res?.socket?.server?.io?.emit(channelKey, message);
+
+    console.log(`[DIRECT_MESSAGES_POST] Message emitted to key: ${channelKey}`);
 
     return res.status(200).json(message);
   } catch (error) {

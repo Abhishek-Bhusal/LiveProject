@@ -67,3 +67,62 @@ export async function GET(req: Request) {
     return new NextResponse("Internal Error", { status: 500 });
   }
 }
+
+export async function POST(req: Request) {
+  try {
+    const profile = await currentProfile();
+    const { content, fileUrl, conversationId } = await req.json();
+
+    if (!profile) return new NextResponse("Unauthorized", { status: 401 });
+
+    if (!conversationId)
+      return new NextResponse("Conversation ID Missing", { status: 400 });
+
+    if (!content) return new NextResponse("Content Missing", { status: 400 });
+
+    const conversation = await db.conversation.findFirst({
+      where: {
+        id: conversationId,
+        OR: [
+          { memberOne: { profileId: profile.id } },
+          { memberTwo: { profileId: profile.id } }
+        ]
+      },
+      include: {
+        memberOne: { include: { profile: true } },
+        memberTwo: { include: { profile: true } }
+      }
+    });
+
+    if (!conversation)
+      return new NextResponse("Conversation not found", { status: 404 });
+
+    const member =
+      conversation.memberOne.profileId === profile.id
+        ? conversation.memberOne
+        : conversation.memberTwo;
+
+    if (!member) return new NextResponse("Member not found", { status: 404 });
+
+    const directMessage = await db.directMessage.create({
+      data: {
+        content,
+        fileUrl,
+        conversationId,
+        memberId: member.id
+      },
+      include: {
+        member: {
+          include: {
+            profile: true
+          }
+        }
+      }
+    });
+
+    return NextResponse.json(directMessage);
+  } catch (error) {
+    console.error("[DIRECT_MESSAGES_POST]", error);
+    return new NextResponse("Internal Error", { status: 500 });
+  }
+}
