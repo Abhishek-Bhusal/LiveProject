@@ -3,6 +3,8 @@ import { Channel, ChannelType, Server } from "@prisma/client";
 
 export type ModalType =
   | "createServer"
+  | "joinServer"
+  | "serverAction"
   | "invite"
   | "editServer"
   | "members"

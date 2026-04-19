@@ -3,6 +3,8 @@
 import React, { useEffect, useState } from "react";
 
 import { CreateServerModal } from "@/components/modals/create-server-modal";
+import { JoinServerModal } from "@/components/modals/join-server-modal";
+import { ServerActionModal } from "@/components/modals/server-action-modal";
 import { InviteModal } from "@/components/modals/invite-modal";
 import { EditServerModal } from "@/components/modals/edit-server-modal";
 import { MembersModal } from "@/components/modals/members-modal";
@@ -25,7 +27,9 @@ export function ModalProvider() {
 
   return (
     <>
+      <ServerActionModal />
       <CreateServerModal />
+      <JoinServerModal />
       <InviteModal />
       <EditServerModal />
       <MembersModal />
