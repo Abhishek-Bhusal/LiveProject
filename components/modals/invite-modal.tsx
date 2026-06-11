@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, Copy, RefreshCw } from "lucide-react";
+import { Check, Copy, RefreshCw, Share2 } from "lucide-react";
 import axios from "axios";
 
 import {
@@ -28,6 +28,9 @@ export function InviteModal() {
   const [isLoading, setIsLoading] = useState(false);
 
   const inviteUrl = `${origin}/invite/${server?.inviteCode}`;
+  const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(
+    `Join my server: ${inviteUrl}`
+  )}`;
 
   const onCopy = () => {
     navigator.clipboard.writeText(inviteUrl);
@@ -81,6 +84,17 @@ export function InviteModal() {
               )}
             </Button>
           </div>
+          <Button
+            asChild
+            variant="secondary"
+            className="mt-3 w-full"
+            disabled={isLoading || !inviteUrl || !origin}
+          >
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+              Share on WhatsApp
+              <Share2 className="w-4 h-4 ml-2" />
+            </a>
+          </Button>
           <Button
             disabled={isLoading}
             onClick={onNew}
